@@ -1,0 +1,638 @@
+/* --- Global styles --- */
+
+body {
+  margin: 0;
+  background-color: #000;
+  color: #fff;
+  font-family: Inter, sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+/* --- Hero section --- */
+
+.codo_main-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh; /* Super reliable on mobile */
+  overflow: hidden;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 5vw;
+  box-sizing: border-box;
+}
+
+.codo_bg-dark {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+/* Basic state */
+.codo_bg-face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  filter: blur(10px);
+  transform: scale(1.05);
+  transition:
+    opacity 1.5s cubic-bezier(0.4, 0, 0.2, 1),
+    filter 1.5s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.codo_bg-face {
+  /* mix-blend-mode: screen; */
+  opacity: 1;
+}
+
+.codo_content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  max-width: 900px;
+  padding: 0 7vw;
+}
+
+.codo_title-line {
+  color: #fff;
+  font-size: 4vw;
+  font-family: Inter, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.codo_subtitle {
+  margin-top: 1rem;
+  color: #fff;
+  font-size: 1.4rem;
+  font-style: italic;
+  font-family: 'Roboto Mono', monospace;
+  font-weight: 500;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.codo_button {
+  width: fit-content;
+  margin-top: 2rem;
+  display: inline-flex;
+  padding: 16px 32px;
+  background: rgba(0, 0, 0, 0.8);
+  border-radius: 100px;
+  outline: 1px solid rgba(255, 255, 255, 0.2);
+  outline-offset: -1px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.codo_button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.codo_button-text {
+  color: #5258e4;
+  font-size: 16px;
+  font-family: Inter, sans-serif;
+  font-weight: 600;
+  line-height: 24px;
+  text-align: center;
+}
+
+@media (max-width: 1024px) {
+  .codo_main-container {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-left: 5vw;
+    padding-right: 5vw;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: left;
+  }
+
+  .codo_content {
+    padding: 0;
+    align-items: flex-start;
+    text-align: left;
+    max-width: 100%;
+  }
+
+  .codo_title-line {
+    font-size: 6vw;
+  }
+}
+
+@media (max-width: 768px) {
+  .codo_main-container {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .codo_content {
+    align-items: center;
+    text-align: center;
+  }
+
+  .codo_title-line {
+    font-size: 9vw;
+    line-height: 1.2;
+  }
+
+  .codo_subtitle {
+    font-size: 1.2rem;
+  }
+
+  .codo_button {
+    padding: 12px 28px;
+  }
+
+  .codo_word::after {
+    height: 8px;
+  }
+}
+
+/* --- Hero animations --- */
+
+.codo_content,
+.codo_subtitle,
+.codo_button {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s ease;
+}
+
+.codo_content.reveal,
+.codo_subtitle.reveal,
+.codo_button.reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.codo_word {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 6px;
+}
+
+.codo_word::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 16px;
+  background-color: #5258e4;
+  width: 0%;
+}
+
+.codo_word.animate-underline::after {
+  animation: underlineGrow 0.6s ease forwards;
+}
+
+.codo_word[data-word="design"].animate-underline::after {
+  animation-delay: 1s;
+}
+
+.codo_word[data-word="is"].animate-underline::after {
+  animation-delay: 1.4s;
+}
+
+.codo_word[data-word="direction"].animate-underline::after {
+  animation-delay: 1.8s;
+}
+
+@keyframes underlineGrow {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.codo_bg-face.hidden {
+  opacity: 0;
+  filter: blur(10px);
+  transform: scale(1.05);
+  transition:
+    opacity 1.5s cubic-bezier(0.4, 0, 0.2, 1),
+    filter 1.5s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.codo_bg-face.visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: scale(1);
+}
+
+.codo_bg-mask {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 35vh; /* adjust this height as needed */
+  background: linear-gradient(to top, #1d1d1d 0%, transparent 100%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2; /* same as .codo_bg-face or slightly above */
+  transition: opacity 1s ease-in-out;
+}
+
+.codo_bg-mask.show {
+  opacity: 1;
+}
+
+/* --- Intro section --- */
+
+.codo_intro-section {
+  position: relative;
+  background:
+    /* linear-gradient(
+      180deg,
+      rgba(5, 5, 8, 0.98) 0%,
+      rgba(10, 10, 14, 0.97) 14%,
+      rgba(14, 14, 18, 0.96) 28%,
+      rgba(20, 20, 22, 0.95) 48%,
+      #1d1d1d 78%,
+      #1d1d1d 100%
+    ), */
+    url('https://alawad.ch/wp-content/uploads/2024/10/layer-02-bg.png') center/cover no-repeat;
+  background-color: #1d1d1d;
+  padding: 120px 5vw;
+  color: rgba(255, 255, 255, 0.88);
+  overflow: hidden;
+}
+
+.codo_intro-section::before,
+.codo_intro-section::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.1) 50%, transparent 100%);
+}
+
+.codo_intro-section::before {
+  left: 18%;
+}
+
+.codo_intro-section::after {
+  right: 18%;
+}
+
+.codo_intro-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  position: relative;
+  z-index: 1;
+}
+
+.codo_intro-copy {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.codo_intro-heading {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  margin: 0 0 24px;
+  color: #fff;
+}
+
+.codo_intro-subtitle {
+  margin: 0;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  opacity: 0.75;
+  line-height: 1.6;
+}
+
+.codo_intro-summary {
+  background: rgba(24, 24, 24, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 24px;
+  padding: 32px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+}
+
+.codo_intro-summary-content {
+  max-height: 220px;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.codo_intro-summary[data-expanded="true"] .codo_intro-summary-content {
+  max-height: 2000px;
+}
+
+.codo_intro-summary p {
+  margin: 0;
+  line-height: 1.8;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.codo_intro-summary-fade {
+  position: absolute;
+  inset: auto 0 84px 0;
+  height: 160px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(29, 29, 29, 0) 0%, #1d1d1d 95%);
+  opacity: 1;
+  transition: opacity 0.3s ease;
+  border-radius: 0 0 24px 24px;
+}
+
+.codo_intro-summary[data-expanded="true"] .codo_intro-summary-fade {
+  opacity: 0;
+}
+
+.codo_intro-cta {
+  align-self: flex-start;
+  margin-top: 16px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, #a17cf4 0%, #6c63ff 35%, #5a4fff 100%);
+  color: #101010;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.codo_intro-cta-icon {
+  transition: transform 0.3s ease;
+}
+
+.codo_intro-summary[data-expanded="true"] .codo_intro-cta-icon {
+  transform: rotate(180deg);
+}
+
+.codo_intro-summary[data-expanded="true"] .codo_intro-cta {
+  background: linear-gradient(135deg, #1f1f1f 0%, #2a2a2a 100%);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.codo_intro-summary[data-expanded="true"] .codo_intro-cta:hover {
+  box-shadow: 0 12px 30px rgba(20, 20, 20, 0.35);
+}
+
+.codo_intro-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(97, 82, 241, 0.35);
+}
+
+.codo_intro-cta span {
+  font-size: 1rem;
+}
+
+@media (max-width: 960px) {
+  .codo_intro-container {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .codo_intro-section::before,
+  .codo_intro-section::after {
+    display: none;
+  }
+
+  .codo_intro-summary {
+    align-self: stretch;
+  }
+}
+
+@media (max-width: 600px) {
+  .codo_intro-section {
+    padding: 80px 6vw;
+  }
+
+  .codo_intro-summary {
+    padding: 24px;
+  }
+
+  .codo_intro-summary-content {
+    max-height: 260px;
+  }
+}
+
+/* --- Focus section --- */
+
+.codo_focus-section {
+  background-color: #1d1d1d;
+  padding: 120px 5vw 140px;
+  color: rgba(255, 255, 255, 0.88);
+  position: relative;
+}
+
+.codo_focus-mask {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(to bottom, rgba(17, 17, 17, 0.85) 0%, rgba(29, 29, 29, 0.65) 35%, rgba(29, 29, 29, 0));
+  pointer-events: none;
+  z-index: 0;
+}
+
+.codo_focus-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top right, rgba(92, 83, 255, 0.35) 0%, transparent 55%),
+              radial-gradient(circle at bottom left, rgba(173, 104, 255, 0.25) 0%, transparent 60%);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.codo_focus-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  gap: 80px;
+  position: relative;
+  z-index: 1;
+}
+
+.codo_focus-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-self: center;
+}
+
+.codo_focus-eyebrow {
+  margin: 0;
+  font-size: 0.95rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.codo_focus-heading {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.2;
+  color: #fff;
+}
+
+.codo_focus-summary {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.codo_focus-link {
+  width: fit-content;
+  margin-top: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  text-decoration: none;
+  color: rgba(173, 159, 255, 0.95);
+  font-weight: 600;
+  transition: color 0.25s ease, border-bottom-color 0.25s ease;
+}
+
+.codo_focus-link:hover {
+  color: rgba(208, 196, 255, 1);
+  border-bottom-color: rgba(208, 196, 255, 0.95);
+}
+
+.codo_focus-grid {
+  display: grid;
+  gap: 28px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.codo_focus-card {
+  background: linear-gradient(150deg, rgba(25, 25, 25, 0.95) 0%, rgba(18, 18, 18, 0.9) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.codo_focus-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(130, 120, 255, 0.35);
+  box-shadow: 0 28px 80px rgba(64, 56, 156, 0.28);
+}
+
+.codo_focus-card-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.codo_focus-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(124, 106, 255, 0.9), rgba(90, 82, 255, 0.8));
+  color: #111;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.codo_focus-card-title {
+  margin: 0;
+  font-size: 1.4rem;
+  color: #fff;
+}
+
+.codo_focus-card-text {
+  margin: 0;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.codo_focus-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.95rem;
+}
+
+.codo_focus-list li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.codo_focus-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(173, 159, 255, 0.85), rgba(112, 96, 255, 0.9));
+}
+
+@media (max-width: 1080px) {
+  .codo_focus-container {
+    gap: 56px;
+    grid-template-columns: 1fr;
+  }
+
+  .codo_focus-copy {
+    max-width: 540px;
+  }
+}
+
+@media (max-width: 720px) {
+  .codo_focus-section {
+    padding: 96px 6vw;
+  }
+
+  .codo_focus-card {
+    padding: 28px;
+  }
+}
+
